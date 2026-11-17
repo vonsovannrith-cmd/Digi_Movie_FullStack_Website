@@ -1,0 +1,34 @@
+﻿# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Laravel
+/backend_digi_movie/vendor/
+/backend_digi_movie/.phpunit.cache/
+/backend_digi_movie/storage/*.key
+
+# Next.js
+/frontend_digi_movie/node_modules/
+/frontend_digi_movie/.next/
+/frontend_digi_movie/out/
+/frontend_digi_movie/build/
+
+# General dependencies and build output
+node_modules/
+vendor/
+dist/
+coverage/
+
+# Logs and temporary files
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# IDE and operating system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
