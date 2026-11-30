@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Cinema extends Model
 {
@@ -40,5 +41,10 @@ class Cinema extends Model
     public function isActive() : bool
     {
         return $this->status === 'ACTIVE';
+    }
+
+    public function showtimes(): HasMany
+    {
+        return $this->hasMany(Showtime::class);
     }
 }

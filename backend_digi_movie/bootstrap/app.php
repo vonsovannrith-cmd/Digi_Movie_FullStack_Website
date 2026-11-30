@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Middleware\EnsurePasswordChanged;
+use App\Http\Middleware\EnsureStaffBelongsToCinema;
 use App\Http\Middleware\EnsureSuperAdmin;
 use App\Http\Middleware\EnsureUserHasRole;
 use Illuminate\Foundation\Application;
@@ -18,7 +20,9 @@ return Application::configure(basePath: dirname(__DIR__))
         // Register custom middleware aliases
         $middleware->alias([
             'role'=> EnsureUserHasRole::class,
-            'super-admin' => EnsureSuperAdmin::class
+            'super-admin' => EnsureSuperAdmin::class,
+            'password.changed' => EnsurePasswordChanged::class,
+            'cinema.access' => EnsureStaffBelongsToCinema::class
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

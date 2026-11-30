@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 #[Fillable(['name', 'email', 'password'])]
 #[Hidden(['password', 'remember_token'])]
@@ -94,4 +95,21 @@ class User extends Authenticatable
         )->withTimestamps();
     }
 
+    /*
+    |--------------------------------------------------------------------------
+    | Booking Relationships
+    |--------------------------------------------------------------------------
+    */
+
+    public function bookings(): HasMany
+    {
+        return $this->hasMany(Booking::class, 'customer_id');
+    }
+
+    public function seatHolds(): HasMany
+    {
+        return $this->hasMany(SeatHold::class, 'user_id');
+    }
 }
+
+

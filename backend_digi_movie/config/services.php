@@ -35,4 +35,12 @@ return [
         ],
     ],
 
+    'bakong' => [
+        'base_url' => env('BAKONG_BASE_URL'),
+        'api_token' => env('BAKONG_API_TOKEN'),
+        'merchant_account' => env('BAKONG_MERCHANT_ACCOUNT'),
+        'merchant_name' => env('BAKONG_MERCHANT_NAME', 'Digi_Movie'),
+        'merchant_city' => env('BAKONG_MERCHANT_CITY', 'Phnom Penh'),
+    ],
+
 ];

@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Seat extends Model
 {
@@ -33,5 +34,21 @@ class Seat extends Model
     public function isActive(): bool
     {
         return $this->status === 'ACTIVE';
+    }
+
+    /*
+    |--------------------------------------------------------------------------
+    | Booking Relationships
+    |--------------------------------------------------------------------------
+    */
+
+    public function seatHolds(): HasMany
+    {
+        return $this->hasMany(SeatHold::class);
+    }
+
+    public function bookingSeats(): HasMany
+    {
+        return $this->hasMany(BookingSeat::class);
     }
 }
