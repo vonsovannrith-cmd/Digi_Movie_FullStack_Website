@@ -12,6 +12,10 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\PaymentController;
 use App\Http\Controllers\Api\PublicMovieController;
 use App\Http\Controllers\Api\PublicCinemaController;
+use App\Http\Controllers\Api\PublicShowtimeController;
+use App\Http\Controllers\Api\Customer\CustomerBookingController;
+use App\Http\Controllers\Api\Customer\CustomerTicketController;
+use App\Http\Controllers\Api\Customer\CustomerNotificationController;
 
 /*
 |--------------------------------------------------------------------------
@@ -165,6 +169,70 @@ Route::prefix('customer')
         // Initialize booking payment
         Route::post('/payments', [PaymentController::class, 'store']);
 
+        Route::post('/payments/verify', [PaymentController::class, 'verify']);
+
+        // Seat availability
+        Route::get(
+            '/showtimes/{showtime}/seats',
+            [CustomerBookingController::class, 'seats']
+        );
+
+        // Temporarily hold selected seats
+        Route::post(
+            '/seat-holds',
+            [CustomerBookingController::class, 'holdSeats']
+        );
+
+        // Release held seats
+        Route::post(
+            '/seat-holds/release',
+            [CustomerBookingController::class, 'releaseSeats']
+        );
+
+        // Create booking from held seats
+        Route::post(
+            '/bookings',
+            [CustomerBookingController::class, 'createBooking']
+        );
+
+        Route::get(
+            '/bookings',
+            [CustomerTicketController::class, 'bookings']
+        );
+
+        Route::get(
+            '/bookings/{booking}',
+            [CustomerTicketController::class, 'showBooking']
+        );
+
+        Route::get('/bookings/{booking}/tickets', [CustomerTicketController::class, 'tickets']);
+
+        Route::post(
+            '/bookings/{booking}/cancel',
+            [CustomerBookingController::class, 'cancelBooking']
+        );
+
+        // Customer Notifications
+        Route::get(
+            '/notifications',
+            [CustomerNotificationController::class, 'index']
+        );
+
+        Route::get(
+            '/notifications/unread-count',
+            [CustomerNotificationController::class, 'unreadCount']
+        );
+
+        Route::patch(
+            '/notifications/read-all',
+            [CustomerNotificationController::class, 'markAllAsRead']
+        );
+
+        Route::patch(
+            '/notifications/{id}/read',
+            [CustomerNotificationController::class, 'markAsRead']
+        );
+
     });
 
 /*
@@ -180,3 +248,7 @@ Route::get('/movies/{movie}', [PublicMovieController::class, 'show']);
 Route::get('/cinemas', [PublicCinemaController::class, 'index']);
 
 Route::get('/cinemas/{cinema}', [PublicCinemaController::class, 'show']);
+
+Route::get('/showtimes', [PublicShowtimeController::class, 'index']);
+
+Route::get('/showtimes/{showtime}', [PublicShowtimeController::class, 'show']);

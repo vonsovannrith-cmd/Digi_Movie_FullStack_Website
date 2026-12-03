@@ -11,6 +11,7 @@ class Ticket extends Model
         'booking_seat_id',
         'ticket_code',
         'qr_token_hash',
+        'qr_token_encrypted',
         'status',
         'used_at',
     ];
@@ -22,22 +23,10 @@ class Ticket extends Model
         ];
     }
 
-    /*
-    |--------------------------------------------------------------------------
-    | Relationships
-    |--------------------------------------------------------------------------
-    */
-
     public function bookingSeat(): BelongsTo
     {
         return $this->belongsTo(BookingSeat::class);
     }
-
-    /*
-    |--------------------------------------------------------------------------
-    | Status Helpers
-    |--------------------------------------------------------------------------
-    */
 
     public function isValid(): bool
     {
